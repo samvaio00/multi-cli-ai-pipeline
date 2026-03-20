@@ -21,6 +21,7 @@ data/*.db-journal
 # Node / Vite
 web/node_modules/
 web/dist/
+web/tsconfig.tsbuildinfo
 npm-debug.log*
 yarn-error.log*
 
