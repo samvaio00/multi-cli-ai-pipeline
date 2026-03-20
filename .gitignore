@@ -1,0 +1,35 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Env / secrets
+.env
+.env.local
+
+# SQLite / local data
+data/*.db
+data/*.db-journal
+
+# Node / Vite
+web/node_modules/
+web/dist/
+npm-debug.log*
+yarn-error.log*
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+
+# Runs (optional: uncomment to avoid committing run artifacts)
+# runs/

@@ -1,0 +1,9 @@
+{
+  "name": "multi-cli-ai-pipeline",
+  "private": true,
+  "scripts": {
+    "web:install": "npm --prefix web install",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build"
+  }
+}
