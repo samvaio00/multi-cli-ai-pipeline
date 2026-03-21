@@ -1,0 +1,23 @@
+name: MultiCLIPipeline
+options:
+  bundleIdPrefix: com.multicli
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: true
+settings:
+  SWIFT_VERSION: "5.9"
+  MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  MultiCLIPipeline:
+    type: application
+    platform: macOS
+    sources:
+      - MultiCLIPipeline
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.multicli.pipeline
+      INFOPLIST_FILE: MultiCLIPipeline/Info.plist
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ENABLE_HARDENED_RUNTIME: true
+      CODE_SIGN_IDENTITY: "-"
+      CODE_SIGN_STYLE: Automatic

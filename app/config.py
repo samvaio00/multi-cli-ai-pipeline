@@ -8,6 +8,8 @@ load_dotenv()
 
 class Settings(BaseModel):
     app_env: str = os.getenv("APP_ENV", "development")
+    host: str = os.getenv("HOST", "127.0.0.1")
+    port: int = int(os.getenv("PORT", "8000"))
     database_url: str = os.getenv("DATABASE_URL", "sqlite:///./data/app.db")
     runs_dir: str = os.getenv("RUNS_DIR", "./runs")
     default_poll_seconds: int = int(os.getenv("DEFAULT_POLL_SECONDS", "3"))

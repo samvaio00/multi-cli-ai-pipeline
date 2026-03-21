@@ -1,6 +1,6 @@
 import type { Job, Pipeline, StepRun } from "./types";
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = import.meta.env.VITE_API_BASE ?? `http://${window.location.hostname}:8000`;
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -33,4 +33,7 @@ export const api = {
     if (!res.ok) throw new Error(await res.text());
     return res.text();
   },
+  listTemplates: () => req<Record<string, string>>("/files/templates"),
+  saveTemplate: (name: string, content: string) =>
+    req<{ ok: boolean }>("/files/templates", { method: "POST", body: JSON.stringify({ name, content }) }),
 };

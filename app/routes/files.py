@@ -54,9 +54,11 @@ def list_templates():
 def save_template(payload: TemplateUpdate):
     allowed = {
         "claude_plan.md",
+        "claude_answer.md",
         "kimi_alt.md",
         "gemini_review.md",
         "codex_implement.md",
+        "codex_continue.md",
     }
     if payload.name not in allowed:
         raise HTTPException(status_code=400, detail="Template not allowed")

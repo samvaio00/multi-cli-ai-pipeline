@@ -11,4 +11,5 @@ class ClaudeCLI(BaseCLI):
         if self.command_template.strip():
             return super().build_command(ctx)
         # Adjust this default if your local Claude CLI syntax differs.
-        return [self.binary, "-p", str(ctx.prompt_file), "--cwd", str(ctx.project_path)]
+        prompt_text = ctx.prompt_file.read_text(encoding="utf-8")
+        return [self.binary, "-p", prompt_text, "--print"]

@@ -14,9 +14,9 @@ build/
 .env
 .env.local
 
-# SQLite / local data
-data/*.db
-data/*.db-journal
+# Local data & run artifacts
+data/
+runs/
 
 # Node / Vite
 web/node_modules/
@@ -32,5 +32,6 @@ yarn-error.log*
 *.swp
 *.swo
 
-# Runs (optional: uncomment to avoid committing run artifacts)
-# runs/
+# Xcode build artifacts
+macos/MultiCLIPipeline.xcodeproj/
+macos/build/

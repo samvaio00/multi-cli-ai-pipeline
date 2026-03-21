@@ -1,12 +1,1 @@
-# Kimi Alternatives Step
-
-Task:
-{{TASK}}
-
-Project path:
-{{PROJECT_PATH}}
-
-Claude plan:
-{{CLAUDE_PLAN}}
-
-Please propose alternative implementation approaches, faster options, and explicit tradeoffs.
+create a bingo number drawer app that generates a new number from bingo set upon pressing space key.  

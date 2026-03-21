@@ -7,6 +7,10 @@ class JobRunCreate(BaseModel):
     task_text: str
 
 
+class JobRunUpdate(BaseModel):
+    task_text: str
+
+
 class StepRunOut(BaseModel):
     id: int
     job_id: int
@@ -38,6 +42,22 @@ class JobRunOut(BaseModel):
     finished_at: datetime | None
     error_message: str
     run_dir: str
+
+    class Config:
+        from_attributes = True
+
+
+class ChatMessageCreate(BaseModel):
+    content: str
+
+
+class ChatMessageOut(BaseModel):
+    id: int
+    job_id: int
+    role: str
+    content: str
+    created_at: datetime
+    step_round: int | None
 
     class Config:
         from_attributes = True

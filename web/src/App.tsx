@@ -22,7 +22,7 @@ export default function App() {
       api.listPipelines(),
       api.listJobs(),
       api.tools(),
-      fetch("http://127.0.0.1:8000/files/templates").then((r) => r.json()),
+      api.listTemplates(),
     ]);
     setPipelines(p);
     setJobs(j);
@@ -60,11 +60,7 @@ export default function App() {
         <StepEditor
           templates={templates}
           onSave={async (name, content) => {
-            await fetch("http://127.0.0.1:8000/files/templates", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ name, content }),
-            });
+            await api.saveTemplate(name, content);
             await refresh();
           }}
         />

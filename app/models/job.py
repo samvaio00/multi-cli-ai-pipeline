@@ -17,9 +17,11 @@ class JobRun(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     error_message: Mapped[str] = mapped_column(Text, default="", nullable=False)
     run_dir: Mapped[str] = mapped_column(String(600), nullable=False)
+    override_steps: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     pipeline = relationship("PipelineDefinition", back_populates="jobs")
     steps = relationship("StepRun", back_populates="job", cascade="all, delete-orphan")
+    messages = relationship("ChatMessage", back_populates="job", cascade="all, delete-orphan")
 
 
 class StepRun(Base):
@@ -41,3 +43,17 @@ class StepRun(Base):
     error_message: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     job = relationship("JobRun", back_populates="steps")
+
+
+class ChatMessage(Base):
+    __tablename__ = "chat_messages"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    job_id: Mapped[int] = mapped_column(ForeignKey("job_runs.id"), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)  # "user" or "assistant"
+    content: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    # For assistant messages, optionally link to a step round
+    step_round: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    job = relationship("JobRun", back_populates="messages")
